@@ -4,6 +4,8 @@
 
 **مشاهدهٔ ارائه:** https://mkhjz.github.io/clarino-roadmap/
 
+**چک‌لیست کامل:** https://mkhjz.github.io/clarino-roadmap/checklist.html
+
 ## محتوا
 - خلاصهٔ مدیریتی و شاخص‌های کلیدی
 - پیشرفت چک‌لیست به تفکیک فاز
