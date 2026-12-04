@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نقشهٔ راه بهبود سایت کلینیک کلارینو</title>
+<meta name="description" content="گزارش پیشرفت و نقشهٔ راه بهبود سایت clarino.ir">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+/* Light deck in the clinic's own palette: cream ground, wine ink, clear-glass panels. */
+:root{
+  color-scheme:light;
+  --bg:#f7f2ef; --bg2:#efe5e1; --surface:#fbf8f6; --glass:rgb(255 255 255 / .62);
+  --ink:#2a1a20; --muted:#6e5f65; --line:#e3d8d4; --wine:#690229;
+  --s-after:#a3305b; --s-before:#3f7fc0; --s-part:#b8741a;
+  --ok:#1f7a4d; --ok-soft:#dff1e7; --warn:#8a5200; --warn-soft:#fbecd0; --bad:#a3262a; --bad-soft:#f9dfe0;
+  --r:22px;
+  --edge:inset 0 0 0 1px rgb(255 255 255 / .9),inset 0 1px 1px #fff,0 0 0 .5px rgb(105 2 41 / .18),0 10px 30px -18px rgb(105 2 41 / .35);
+  --font:"Vazirmatn",Tahoma,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:
+  radial-gradient(1200px 700px at 85% -10%,#f3d9e1 0%,transparent 60%),
+  radial-gradient(900px 600px at -10% 110%,#ead8cf 0%,transparent 60%),var(--bg);
+  background-attachment:fixed;line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.2;font-weight:700;letter-spacing:-.5px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,36px);line-height:1.35;font-weight:700;text-wrap:balance}
+h3{font-size:17px;font-weight:500;line-height:1.5}
+.slide{min-height:100svh;scroll-snap-align:start;padding:clamp(28px,5vw,64px) clamp(18px,5vw,72px) clamp(72px,8vw,96px);display:flex;flex-direction:column;justify-content:center}
+.in{width:100%;max-width:1180px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(18px,2.4vw,28px)}
+.eyebrow{font-size:13px;color:var(--wine);font-weight:500;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor;border-radius:2px}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:760px;text-wrap:pretty}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-radius:var(--r);box-shadow:var(--edge);padding:clamp(16px,2vw,24px)}
+.grid{display:grid;gap:clamp(12px,1.6vw,20px)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
+@media (max-width:520px){.g3{grid-template-columns:1fr}}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+
+/* cover */
+.cover .mark{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--glass);box-shadow:var(--edge)}
+.cover h1 em{font-style:normal;color:var(--wine)}
+.meta{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font-size:13px;padding:6px 14px;border-radius:99px;background:var(--glass);box-shadow:var(--edge);color:var(--muted)}
+
+/* KPI tiles */
+.kpi{display:flex;flex-direction:column;gap:6px}
+.kpi .lbl{font-size:13px;color:var(--muted)}
+.kpi .to{font-size:clamp(30px,3.6vw,44px);font-weight:700;line-height:1.1;color:var(--wine)}
+.kpi .from{font-size:13px;color:var(--muted)}
+.hero-num{font-size:clamp(56px,8vw,96px);font-weight:700;line-height:1;color:var(--wine)}
+
+/* progress bars */
+.pbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);gap:2px}
+.pbar i{display:block;height:100%}
+.pbar i:first-child{border-radius:0 99px 99px 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.phase-rows{display:flex;flex-direction:column;gap:10px}
+.prow{display:grid;grid-template-columns:minmax(120px,210px) 1fr 64px;gap:12px;align-items:center;font-size:14px}
+.prow .pbar{height:14px;border-radius:4px}
+.prow .c{font-size:13px;color:var(--muted);text-align:start}
+@media (max-width:520px){.prow{grid-template-columns:1fr 56px}.prow .n{grid-column:1/-1}}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--font);fill:var(--muted);font-size:12px}
+.chart .val{fill:var(--ink);font-size:12.5px;font-weight:500}
+.chart .grid line{stroke:var(--line);stroke-width:1}
+.chart .hit{fill:transparent;cursor:default}
+.ctitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#fff;color:var(--ink);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:0 6px 24px -8px rgb(0 0 0 / .3),0 0 0 .5px rgb(0 0 0 / .08);opacity:0;transition:opacity .12s;max-width:240px}
+.tip.on{opacity:1}
+details.tbl{font-size:13px}
+details.tbl summary{cursor:pointer;color:var(--wine)}
+details.tbl table{margin-top:8px}
+
+/* lists, tags, tables */
+ul.clean{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.clean li{display:flex;gap:10px;align-items:flex-start}
+ul.clean li::before{content:"";flex:none;width:6px;height:6px;margin-top:11px;border-radius:50%;background:var(--wine)}
+.tag{font-size:12px;padding:1px 9px;border-radius:99px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.st-done{background:var(--ok-soft);color:var(--ok)}
+.st-partial{background:var(--warn-soft);color:var(--warn)}
+.st-blocked{background:var(--bad-soft);color:var(--bad)}
+.st-todo{background:var(--line);color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.scroll{max-height:min(62svh,640px);overflow:auto;border-radius:14px}
+.feature h3{color:var(--wine)}
+.feature p{font-size:14px;color:var(--muted)}
+.ver{font-size:11.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.flow .step{flex:1 1 140px;padding:14px;border-radius:16px;background:var(--glass);box-shadow:var(--edge);font-size:14px;display:flex;flex-direction:column;gap:4px}
+.flow .step b{color:var(--wine);font-weight:500}
+.flow .arr{align-self:center;color:var(--muted);font-size:18px}
+.flow .step.wait{box-shadow:inset 0 0 0 1px var(--line);background:transparent;color:var(--muted)}
+@media (max-width:700px){.flow .arr{display:none}}
+
+/* gantt */
+.gantt{display:grid;grid-template-columns:minmax(150px,260px) repeat(8,minmax(0,1fr));gap:6px 0;align-items:center;font-size:13.5px}
+.gantt .wk{font-size:12px;color:var(--muted);text-align:center;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.gantt .lab{padding-inline-end:12px;line-height:1.5}
+.gantt .lab small{display:block;color:var(--muted);font-size:11.5px}
+.gantt .bar{height:22px;border-radius:6px;background:linear-gradient(90deg,var(--s-after),#c45a82);margin-inline:2px}
+.gantt .bar.first{background:var(--s-after)}
+.gscroll{overflow-x:auto}
+.gscroll .gantt{min-width:760px}
+
+/* risks */
+.risk{display:flex;flex-direction:column;gap:6px}
+.risk .tag{align-self:flex-start}
+.lv-بالا{background:var(--bad-soft);color:var(--bad)}
+.lv-متوسط{background:var(--warn-soft);color:var(--warn)}
+.lv-کم{background:var(--line);color:var(--muted)}
+
+/* full checklist */
+.phase-card{display:flex;flex-direction:column;gap:8px}
+.phase-card h3{display:flex;justify-content:space-between;gap:8px}
+.phase-card h3 span{font-size:12.5px;color:var(--muted);font-weight:400}
+.task{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.6;padding:6px 0;border-top:1px solid var(--line)}
+.task .i{font-size:11.5px;color:var(--muted);min-width:34px;font-variant-numeric:tabular-nums}
+.task .t{flex:1}
+.task .t small{display:block;color:var(--muted);font-size:12px}
+.task.done .t{color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:13px;border:0;background:var(--glass);box-shadow:var(--edge);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}
+.filters button[aria-pressed="true"]{background:var(--wine);color:#fff;box-shadow:none}
+.masonry{columns:3 320px;column-gap:16px}
+.masonry>.glass{break-inside:avoid;margin-bottom:16px;display:flex}
+
+/* nav */
+.nav{position:fixed;inset-inline-start:50%;transform:translateX(50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:rgb(255 255 255 / .55);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:var(--edge)}
+.nav button{font:inherit;border:0;background:transparent;width:40px;height:40px;border-radius:50%;cursor:pointer;color:var(--wine);display:grid;place-items:center}
+.nav button:active{background:rgb(105 2 41 / .06)}
+@media (hover:hover) and (pointer:fine){.nav button:hover{background:rgb(255 255 255 / .8)}}
+.nav .cnt{font-size:13px;color:var(--muted);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+footer.src{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  html{scroll-snap-type:none} body{background:#fff}
+  .slide{min-height:auto;page-break-after:always;padding:24px}
+  .nav,.tip,.filters{display:none!important}
+  .scroll{max-height:none;overflow:visible}
+  .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;box-shadow:0 0 0 1px #ddd}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 · cover -->
+<section class="slide cover" id="s1">
+  <div class="in">
+    <div class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#690229" stroke-width="1.6" stroke-linecap="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" opacity=".35"/><path d="M12 6v12M6 12h12"/></svg></div>
+    <p class="eyebrow">گزارش پیشرفت و نقشهٔ راه</p>
+    <h1>بهبود سایت <em>کلینیک کلارینو</em></h1>
+    <p class="lead">آنچه در طراحی، سرعت، سئو، حساب کاربری و نوبت‌دهی آنلاین انجام شده، اثر آن با عدد، و برنامهٔ هفته‌های بعد.</p>
+    <div class="meta"><span class="pill ltr">clarino.ir</span><span class="pill">به‌روزرسانی: <b data-k="updated"></b></span><span class="pill" id="cover-prog"></span></div>
+  </div>
+</section>
+
+<!-- 2 · summary -->
+<section class="slide" id="s2">
+  <div class="in">
+    <p class="eyebrow">خلاصهٔ مدیریتی</p>
+    <h2>سایت سریع‌تر، تازه‌تر و آمادهٔ نوبت‌گیری آنلاین شد</h2>
+    <div class="grid g4" id="kpis"></div>
+    <div class="grid g3">
+      <div class="glass feature"><h3>طراحی جدید شبیه اپ آیفون</h3><p>منوی شیشه‌ای پایین صفحه، بخش اول با پارچهٔ ابریشمی زنده، و شیشهٔ شفاف روی همهٔ دکمه‌ها و کارت‌ها.</p></div>
+      <div class="glass feature"><h3>نوبت و حساب کاربری</h3><p>بیمار با حساب خودش درخواست نوبت با تاریخ شمسی ثبت می‌کند و پذیرش آن را در پنل تأیید یا لغو می‌کند.</p></div>
+      <div class="glass feature"><h3>دیده‌شدن در گوگل</h3><p>عنوان و توضیح صفحه‌ها، اسکیمای کلینیک با آدرس و ساعات کاری، و نقشه و مسیریابی دقیق.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · progress -->
+<section class="slide" id="s3">
+  <div class="in">
+    <p class="eyebrow">پیشرفت چک‌لیست</p>
+    <div class="grid g2" style="align-items:center">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="hero-num num" id="pct-big"></div>
+        <h2 id="pct-line"></h2>
+        <p class="lead" id="pct-sub"></p>
+      </div>
+      <div class="glass" style="display:flex;flex-direction:column;gap:14px">
+        <div class="ctitle"><h3>وضعیت قدم‌ها در هر فاز</h3>
+          <div class="legend"><span style="--c:var(--s-after)">انجام شد</span><span style="--c:var(--s-part)">بخشی انجام شد</span><span style="--c:var(--line)">مانده</span></div></div>
+        <div class="phase-rows" id="phase-rows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · speed -->
+<section class="slide" id="s4">
+  <div class="in">
+    <p class="eyebrow">سرعت</p>
+    <h2>نمرهٔ سرعت موبایل از ۶۹ به بالای ۹۰ رسید و ماند</h2>
+    <div class="grid g2">
+      <div class="glass"><div class="ctitle"><h3>نمرهٔ PageSpeed موبایل، صفحهٔ اصلی</h3><span class="small muted">از ۱۰۰</span></div><svg class="chart" id="ch-score" role="img" aria-label="نمودار نمرهٔ سرعت موبایل در هر مرحله"></svg></div>
+      <div class="glass"><div class="ctitle"><h3>زمان نمایش محتوای اصلی (LCP)</h3><span class="small muted">ثانیه، کمتر بهتر است</span></div><svg class="chart" id="ch-lcp" role="img" aria-label="نمودار LCP در هر مرحله"></svg></div>
+    </div>
+    <details class="tbl"><summary>جدول اعداد</summary><table id="t-speed"></table></details>
+    <p class="small muted" data-k="speedNote"></p>
+  </div>
+</section>
+
+<!-- 5 · weight -->
+<section class="slide" id="s5">
+  <div class="in">
+    <p class="eyebrow">سبک‌سازی</p>
+    <h2>تصاویر تا ۹۸٪ سبک‌تر و فایل‌های CSS نزدیک نصف شدند</h2>
+    <div class="grid g2">
+      <div class="glass"><div class="ctitle"><h3>حجم تصاویر (کیلوبایت)</h3><div class="legend"><span style="--c:var(--s-before)">قبل</span><span style="--c:var(--s-after)">بعد</span></div></div><svg class="chart" id="ch-img" role="img" aria-label="حجم تصاویر قبل و بعد"></svg></div>
+      <div class="glass"><div class="ctitle"><h3>تعداد فایل‌های CSS هر صفحه</h3><div class="legend"><span style="--c:var(--s-before)">قبل</span><span style="--c:var(--s-after)">بعد</span></div></div><svg class="chart" id="ch-css" role="img" aria-label="تعداد فایل‌های CSS قبل و بعد"></svg></div>
+    </div>
+    <ul class="clean small muted">
+      <li>اسکریپت‌های بی‌استفاده برای مهمان‌ها حذف شد و اسکرول دسکتاپ از ۳۰ به ۶۰ فریم رسید.</li>
+      <li>کش مرورگر یک‌ساله روشن شد؛ بازدیدکنندهٔ برگشتی فایل‌ها را دوباره دانلود نمی‌کند.</li>
+      <li>همهٔ بهینه‌سازی‌ها در افزونه‌های جدا هستند و با یک کلید برمی‌گردند.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 · design -->
+<section class="slide" id="s6">
+  <div class="in">
+    <p class="eyebrow">طراحی و تجربهٔ کاربری</p>
+    <h2>سایت حالا مثل یک اپ آیفون رفتار می‌کند</h2>
+    <div class="grid g3">
+      <div class="glass feature"><h3>نوار تب شیشه‌ای</h3><p>پایین صفحهٔ موبایل همیشه دیده می‌شود: خدمات، نوبت، خانه (وسط)، درباره و حساب. در دسکتاپ ستون آیکونی کنار صفحه.</p></div>
+      <div class="glass feature"><h3>حرکت روان</h3><p>انتخاب تب با فنر جابه‌جا می‌شود، صفحه‌ها نرم عوض می‌شوند و صفحهٔ مقصد از قبل آماده است.</p></div>
+      <div class="glass feature"><h3>بخش اول تازه</h3><p>پارچهٔ ابریشمی زرشکی که زنده موج می‌خورد، نشان CLARINO و کارت هویت شیشه‌ای؛ همه در یک صفحهٔ گوشی.</p></div>
+      <div class="glass feature"><h3>شیشهٔ شفاف iOS</h3><p>دکمه‌ها، کارت‌ها، سؤال‌ها و فرم‌ها شیشهٔ تخت و شفاف شدند، با آیکون‌های ظریف و بدون تغییر رنگ برند.</p></div>
+      <div class="glass feature"><h3>فوتر و «دغدغه‌های شما»</h3><p>فوتر در قاب‌های شیشه‌ای و نوار شبکه‌های اجتماعی؛ دغدغه‌ها در یک پنل با خط‌های جداکننده.</p></div>
+      <div class="glass feature"><h3>رفع ایرادهای لمسی</h3><p>هدر دوطبقه حذف شد، لگ اسکرول کم شد و گزینه‌ها دیگر بعد از لمس سفید نمی‌مانند.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · seo + booking -->
+<section class="slide" id="s7">
+  <div class="in">
+    <p class="eyebrow">سئو، اعتماد و نوبت آنلاین</p>
+    <h2>از جست‌وجو در گوگل تا ثبت نوبت، بدون تماس تلفنی</h2>
+    <div class="glass" style="display:flex;flex-direction:column;gap:12px">
+      <h3>مسیر بیمار</h3>
+      <div class="flow">
+        <div class="step"><b>جست‌وجو</b>عنوان، توضیح و اسکیمای کلینیک در گوگل</div><span class="arr" aria-hidden="true">←</span>
+        <div class="step"><b>ورود یا ثبت‌نام</b>ایمیل، موبایل و رمز دلخواه</div><span class="arr" aria-hidden="true">←</span>
+        <div class="step"><b>فرم نوبت</b>خدمت، روز شمسی و بازهٔ ساعت</div><span class="arr" aria-hidden="true">←</span>
+        <div class="step"><b>پنل پذیرش</b>تأیید یا لغو؛ بیمار وضعیت را می‌بیند</div><span class="arr" aria-hidden="true">←</span>
+        <div class="step wait"><b>اعلان</b>ایمیل به کلینیک فعال؛ واتساپ و پیامک در برنامه</div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="glass feature"><h3>سئو</h3><p>کلیدواژه، عنوان و متاتوضیح Yoast برای صفحه‌های اصلی، خدمات، درباره و تماس. هر صفحه یک H1 دارد.</p></div>
+      <div class="glass feature"><h3>سئوی محلی</h3><p>اسکیمای MedicalClinic با آدرس، تلفن، ساعات کاری و مختصات دقیق؛ نقشه و دکمه‌های گوگل‌مپ، نشان و بلد.</p></div>
+      <div class="glass feature"><h3>اعتماد و امنیت</h3><p>صفحهٔ حریم خصوصی، محافظت ثبت‌نام در برابر ربات و ارسال ایمیل از صندوق رسمی info@clarino.ir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · log -->
+<section class="slide" id="s8">
+  <div class="in">
+    <p class="eyebrow">گزارش اقدامات</p>
+    <h2 id="log-h"></h2>
+    <div class="glass scroll" style="padding:4px 16px"><table><thead><tr><th>تاریخ</th><th>حوزه</th><th>اقدام</th><th>نسخه</th></tr></thead><tbody id="log"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 9 · plugins -->
+<section class="slide" id="s9">
+  <div class="in">
+    <p class="eyebrow">زیرساخت</p>
+    <h2>همه‌چیز در افزونه‌های اختصاصی کلارینو، جدا از قالب</h2>
+    <p class="lead">قالب سایت دست نخورده است. هر بخش در افزونهٔ خودش است و با غیرفعال‌کردن آن بلافاصله به حالت قبل برمی‌گردد.</p>
+    <div class="glass" style="padding:4px 16px"><table><thead><tr><th>افزونه</th><th>نسخه</th><th>کار</th></tr></thead><tbody id="plugins"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 10 · risks -->
+<section class="slide" id="s10">
+  <div class="in">
+    <p class="eyebrow">چالش‌ها و ریسک‌ها</p>
+    <h2>آنچه هنوز باز است و چرا</h2>
+    <div class="grid g3" id="risks"></div>
+  </div>
+</section>
+
+<!-- 11 · roadmap -->
+<section class="slide" id="s11">
+  <div class="in">
+    <p class="eyebrow">نقشهٔ راه</p>
+    <h2>هشت هفتهٔ آینده</h2>
+    <p class="lead">ترتیب بر اساس اثر و ریسک است: اول تکمیل و امنیت، بعد اندازه‌گیری و سئو، و در آخر محتوا و نگهداری.</p>
+    <div class="glass gscroll"><div class="gantt" id="gantt"></div></div>
+  </div>
+</section>
+
+<!-- 12 · full checklist -->
+<section class="slide" id="s12">
+  <div class="in">
+    <p class="eyebrow">چک‌لیست کامل</p>
+    <div class="ctitle"><h2>همهٔ قدم‌ها و وضعیتشان</h2>
+      <div class="filters" role="group" aria-label="فیلتر وضعیت">
+        <button type="button" data-f="all" aria-pressed="true">همه</button>
+        <button type="button" data-f="done" aria-pressed="false">انجام‌شده</button>
+        <button type="button" data-f="open" aria-pressed="false">باز</button>
+      </div></div>
+    <div class="scroll"><div class="masonry" id="full"></div></div>
+  </div>
+</section>
+
+<!-- 13 · needs -->
+<section class="slide" id="s13">
+  <div class="in">
+    <p class="eyebrow">گام بعد</p>
+    <h2>برای ادامه، این‌ها را از شما لازم داریم</h2>
+    <div class="grid g2">
+      <div class="glass"><ul class="clean" id="needs"></ul></div>
+      <div class="glass feature" style="display:flex;flex-direction:column;gap:10px">
+        <h3>این ارائه زنده است</h3>
+        <p>با هر تغییر روی سایت، چک‌لیست و نمودارهای همین صفحه به‌روز می‌شوند. تاریخ آخرین به‌روزرسانی بالای صفحهٔ اول آمده است.</p>
+        <p>برای ذخیره به‌صورت PDF، از گزینهٔ چاپ مرورگر استفاده کنید.</p>
+      </div>
+    </div>
+    <footer class="src">منبع اعداد سرعت: Google PageSpeed Insights، موبایل و دسکتاپ، صفحهٔ اصلی clarino.ir.</footer>
+  </div>
+</section>
+
+<nav class="nav" aria-label="ناوبری اسلایدها">
+  <button type="button" id="prev" aria-label="اسلاید قبلی"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+  <span class="cnt" id="cnt" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="اسلاید بعدی"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+</nav>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D=window.CLARINO, FA="۰۱۲۳۴۵۶۷۸۹";
+  function fa(n){return String(n).replace(/\d/g,function(d){return FA[d]}).replace(/\./g,"٫")}
+  function $(id){return document.getElementById(id)}
+  function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+  var NS="http://www.w3.org/2000/svg";
+  function s(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+  var SL={done:"انجام شد",partial:"بخشی انجام شد",todo:"مانده",blocked:"منتظر عامل بیرونی"};
+  var SI={done:"✓",partial:"◐",todo:"○",blocked:"!"};
+
+  document.querySelectorAll("[data-k]").forEach(function(n){n.textContent=D[n.getAttribute("data-k")]});
+
+  /* tooltip */
+  var tip=$("tip");
+  function showTip(e,html){tip.textContent=html;tip.classList.add("on");var x=e.clientX,y=e.clientY;var w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+"px";tip.style.top=Math.max(8,y-h-14)+"px"}
+  function hideTip(){tip.classList.remove("on")}
+  function hover(node,text){node.addEventListener("pointermove",function(e){showTip(e,text)});node.addEventListener("pointerleave",hideTip);node.setAttribute("tabindex","0");node.addEventListener("focus",function(){var r=node.getBoundingClientRect();showTip({clientX:r.left+r.width/2,clientY:r.top},text)});node.addEventListener("blur",hideTip)}
+
+  /* progress */
+  var all=[],cnt={done:0,partial:0,todo:0,blocked:0};
+  D.phases.forEach(function(p){p.items.forEach(function(it){all.push(it);cnt[it.s]++})});
+  var T=all.length, pct=Math.round(cnt.done/T*100);
+  $("cover-prog").textContent=fa(pct)+"٪ چک‌لیست انجام شده";
+  $("pct-big").textContent=fa(pct)+"٪";
+  $("pct-line").textContent=fa(cnt.done)+" قدم از "+fa(T)+" قدم انجام شد";
+  $("pct-sub").textContent=fa(cnt.partial)+" قدم نیمه‌کاره است، "+fa(cnt.blocked)+" قدم منتظر عامل بیرونی (میزبان یا دسترسی) و "+fa(cnt.todo)+" قدم در نقشهٔ راه هفته‌های بعد.";
+  var pr=$("phase-rows");
+  D.phases.forEach(function(p){
+    var d=0,h=0;p.items.forEach(function(it){if(it.s==="done")d++;else if(it.s==="partial")h++});
+    var row=el("div",{class:"prow"});
+    row.appendChild(el("span",{class:"n"},"فاز "+fa(p.id)+" · "+p.title));
+    var bar=el("div",{class:"pbar"});
+    if(d)bar.appendChild(el("i",{style:"width:"+(d/p.items.length*100)+"%;background:var(--s-after)"}));
+    if(h)bar.appendChild(el("i",{style:"width:"+(h/p.items.length*100)+"%;background:var(--s-part)"}));
+    hover(bar,p.title+": "+fa(d)+" انجام شد، "+fa(h)+" نیمه‌کاره، از "+fa(p.items.length));
+    row.appendChild(bar);
+    row.appendChild(el("span",{class:"c num"},fa(d)+" از "+fa(p.items.length)));
+    pr.appendChild(row);
+  });
+
+  /* KPIs */
+  D.kpis.forEach(function(k){var t=el("div",{class:"glass kpi"});t.appendChild(el("span",{class:"lbl"},k.label));t.appendChild(el("span",{class:"to num"},k.to));t.appendChild(el("span",{class:"from"},"قبل: "+k.from));$("kpis").appendChild(t)});
+
+  /* x-axis label: horizontal, split into at most two lines */
+  function xLabel(svg,x,y,txt){
+    var w=txt.split(" "),a=w.length>1?[w.slice(0,Math.ceil(w.length/2)).join(" "),w.slice(Math.ceil(w.length/2)).join(" ")]:[txt];
+    var t=s("text",{x:x,y:y,"text-anchor":"middle",style:"font-size:11.5px"});
+    a.forEach(function(line,i){t.appendChild(s("tspan",{x:x,dy:i?"1.25em":"0"},line))});
+    svg.appendChild(t);
+  }
+  /* line chart: time runs right → left (RTL) */
+  function lineChart(svg,data,key,opt){
+    var W=560,H=290,m={t:24,r:30,b:52,l:40};svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var n=data.length,iw=W-m.l-m.r,ih=H-m.t-m.b;
+    function x(i){return W-m.r-i*(iw/(n-1))}
+    function y(v){return m.t+ih-(v-opt.min)/(opt.max-opt.min)*ih}
+    var g=s("g",{class:"grid"});
+    opt.ticks.forEach(function(t){g.appendChild(s("line",{x1:m.l,x2:W-m.r+6,y1:y(t),y2:y(t)}));svg.appendChild(s("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end"},fa(t)))});
+    svg.insertBefore(g,svg.firstChild);
+    var d=data.map(function(p,i){return (i?"L":"M")+x(i)+","+y(p[key])}).join("");
+    svg.appendChild(s("path",{d:d,fill:"none",stroke:"var(--s-after)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    data.forEach(function(p,i){
+      var c=s("circle",{cx:x(i),cy:y(p[key]),r:4.5,fill:"var(--s-after)",stroke:"var(--surface)","stroke-width":2});svg.appendChild(c);
+      xLabel(svg,x(i),H-m.b+20,p.k);
+      if(i===0||i===n-1||opt.label&&opt.label(p,i))svg.appendChild(s("text",{class:"val",x:x(i),y:y(p[key])-12,"text-anchor":"middle"},fa(p[key])));
+      var hit=s("rect",{class:"hit",x:x(i)-iw/(n-1)/2,y:m.t,width:iw/(n-1),height:ih});
+      hover(hit,p.k+": "+fa(p[key])+(opt.unit||""));svg.appendChild(hit);
+    });
+  }
+  function barChart(svg,data,key,opt){
+    var W=560,H=290,m={t:24,r:30,b:52,l:40};svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var n=data.length,iw=W-m.l-m.r,ih=H-m.t-m.b,bw=iw/n,gap=2,w=Math.min(34,bw*.6);
+    function y(v){return m.t+ih-v/opt.max*ih}
+    var g=s("g",{class:"grid"});
+    opt.ticks.forEach(function(t){g.appendChild(s("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t)}));svg.appendChild(s("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end"},fa(t)))});
+    svg.insertBefore(g,svg.firstChild);
+    data.forEach(function(p,i){
+      var cx=W-m.r-bw*i-bw/2, v=p[key], top=y(v), h=m.t+ih-top, r=Math.min(4,h);
+      svg.appendChild(s("path",{d:"M"+(cx-w/2)+","+(m.t+ih)+"V"+(top+r)+"Q"+(cx-w/2)+","+top+" "+(cx-w/2+r)+","+top+"H"+(cx+w/2-r)+"Q"+(cx+w/2)+","+top+" "+(cx+w/2)+","+(top+r)+"V"+(m.t+ih)+"Z",fill:"var(--s-after)"}));
+      xLabel(svg,cx,H-m.b+20,p.k);
+      if(opt.label(p,i))svg.appendChild(s("text",{class:"val",x:cx,y:top-8,"text-anchor":"middle"},fa(v)));
+      var hit=s("rect",{class:"hit",x:cx-bw/2,y:m.t,width:bw,height:ih});hover(hit,p.k+": "+fa(v)+(opt.unit||""));svg.appendChild(hit);
+    });
+  }
+  /* paired horizontal bars, anchored on the right (RTL) */
+  function pairChart(svg,data,opt){
+    var W=560,rowH=56,m={t:8,r:150,b:8,l:56};var H=m.t+m.b+rowH*data.length;svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var iw=W-m.l-m.r,mx=opt.max;
+    function len(v){return v/mx*iw}
+    data.forEach(function(p,i){
+      var y0=m.t+i*rowH, x0=W-m.r;
+      svg.appendChild(s("text",{x:W-4,y:y0+rowH/2+4,"text-anchor":"start",style:"fill:var(--ink);font-size:13px"},p.k));
+      [["before","var(--s-before)","قبل",0],["after","var(--s-after)","بعد",1]].forEach(function(z){
+        var v=p[z[0]],l=Math.max(2,len(v)),yy=y0+8+z[3]*(16+2),r=Math.min(4,l);
+        svg.appendChild(s("path",{d:"M"+x0+","+yy+"H"+(x0-l+r)+"Q"+(x0-l)+","+yy+" "+(x0-l)+","+(yy+r)+"V"+(yy+16-r)+"Q"+(x0-l)+","+(yy+16)+" "+(x0-l+r)+","+(yy+16)+"H"+x0+"Z",fill:z[1]}));
+        svg.appendChild(s("text",{class:"val",x:x0-l-6,y:yy+12.5,"text-anchor":"start"},fa(v)));
+        var hit=s("rect",{class:"hit",x:m.l-40,y:yy-1,width:iw+40,height:18});hover(hit,p.k+" · "+z[2]+": "+fa(v)+(opt.unit||""));svg.appendChild(hit);
+      });
+    });
+    svg.appendChild(s("line",{x1:W-m.r,x2:W-m.r,y1:m.t,y2:H-m.b,stroke:"var(--line)"}));
+  }
+  var sp=D.speed, minL=Math.min.apply(null,sp.map(function(p){return p.lcp}));
+  lineChart($("ch-score"),sp,"score",{min:50,max:100,ticks:[50,60,70,80,90,100],label:function(p){return p.score===94}});
+  barChart($("ch-lcp"),sp,"lcp",{max:9,ticks:[0,3,6,9],unit:" ثانیه",label:function(p,i){return i===0||i===sp.length-1||p.lcp===minL&&i===2}});
+  pairChart($("ch-img"),D.images,{max:960,unit:" کیلوبایت"});
+  pairChart($("ch-css"),D.cssFiles,{max:42,unit:" فایل"});
+  var ts=$("t-speed");ts.appendChild(el("tr")).innerHTML="<th>مرحله</th><th>نمره</th><th>LCP (ثانیه)</th>";
+  sp.forEach(function(p){var tr=el("tr");tr.appendChild(el("td",null,p.k));tr.appendChild(el("td",{class:"num"},fa(p.score)));tr.appendChild(el("td",{class:"num"},fa(p.lcp)));ts.appendChild(tr)});
+
+  /* log */
+  $("log-h").textContent=fa(D.log.length)+" اقدام ثبت‌شده، به ترتیب زمان";
+  D.log.forEach(function(r){var tr=el("tr");tr.appendChild(el("td",{style:"white-space:nowrap"},r.d));tr.appendChild(el("td",{style:"white-space:nowrap;color:var(--wine)"},r.a));tr.appendChild(el("td",null,r.t));tr.appendChild(el("td",{class:"ver"},r.v||""));$("log").appendChild(tr)});
+  /* plugins */
+  D.plugins.forEach(function(p){var tr=el("tr");tr.appendChild(el("td",{class:"ltr",style:"white-space:nowrap;font-weight:500"},p.n));tr.appendChild(el("td",{class:"ver"},p.v));tr.appendChild(el("td",null,p.t));$("plugins").appendChild(tr)});
+  /* risks */
+  D.risks.forEach(function(r){var c=el("div",{class:"glass risk"});c.appendChild(el("span",{class:"tag lv-"+r.lvl},"اهمیت "+r.lvl));c.appendChild(el("h3",null,r.t));c.appendChild(el("p",{class:"small muted"},r.d));$("risks").appendChild(c)});
+  /* gantt */
+  var G=$("gantt");G.appendChild(el("span",{class:"wk",style:"text-align:start"},"کار"));
+  D.weeks.forEach(function(w){G.appendChild(el("span",{class:"wk"},w))});
+  D.roadmap.forEach(function(r,i){
+    var lab=el("div",{class:"lab",style:"grid-column:1;grid-row:"+(i+2)},r.t);lab.appendChild(el("small",null,"قدم‌ها: "+r.ids));G.appendChild(lab);
+    var b=el("div",{class:"bar"+(r.s===1?" first":""),style:"grid-row:"+(i+2)+";grid-column:"+(r.s+1)+" / "+(r.e+2)});
+    hover(b,r.t+" · "+D.weeks[r.s-1]+(r.e>r.s?" تا "+D.weeks[r.e-1]:""));G.appendChild(b);
+  });
+  /* full checklist */
+  var F=$("full");
+  function renderFull(f){
+    F.textContent="";
+    D.phases.forEach(function(p){
+      var items=p.items.filter(function(it){return f==="all"||(f==="done"?it.s==="done":it.s!=="done")});
+      if(!items.length)return;
+      var d=p.items.filter(function(it){return it.s==="done"}).length;
+      var c=el("div",{class:"glass phase-card"});var h=el("h3",null,"فاز "+fa(p.id)+" · "+p.title);h.appendChild(el("span",null,fa(d)+" از "+fa(p.items.length)));c.appendChild(h);
+      items.forEach(function(it){
+        var r=el("div",{class:"task "+it.s});r.appendChild(el("span",{class:"i"},fa(it.id)));
+        var t=el("span",{class:"t"},it.t);if(it.n)t.appendChild(el("small",null,it.n));r.appendChild(t);
+        r.appendChild(el("span",{class:"tag st-"+it.s},SI[it.s]+" "+SL[it.s]));c.appendChild(r);
+      });
+      F.appendChild(c);
+    });
+  }
+  renderFull("all");
+  document.querySelectorAll(".filters button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});renderFull(b.getAttribute("data-f"))})});
+  /* needs */
+  D.needs.forEach(function(x){$("needs").appendChild(el("li",null,x))});
+
+  /* slide navigation */
+  var slides=[].slice.call(document.querySelectorAll(".slide")),cur=0;
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({block:"start"});}
+  function upd(){$("cnt").textContent=fa(cur+1)+" / "+fa(slides.length)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cur=slides.indexOf(e.target);upd();history.replaceState(null,"","#"+e.target.id)}})},{threshold:.55});
+  slides.forEach(function(sl){io.observe(sl)});
+  $("prev").onclick=function(){go(cur-1)};$("next").onclick=function(){go(cur+1)};
+  addEventListener("keydown",function(e){
+    if(e.target.closest&&e.target.closest("input,textarea,.scroll"))return;
+    if(["ArrowDown","PageDown"," ","ArrowLeft"].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}
+    else if(["ArrowUp","PageUp","ArrowRight"].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}
+    else if(e.key==="Home"){go(0)}else if(e.key==="End"){go(slides.length-1)}
+  });
+  upd();
+  function toHash(){if(location.hash){var t=document.querySelector(location.hash);if(t&&t!==slides[cur])t.scrollIntoView({block:"start",behavior:"instant"})}}
+  setTimeout(toHash,50);addEventListener("hashchange",toHash);
+})();
+</script>
+</body>
+</html>
